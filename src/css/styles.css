@@ -1,0 +1,246 @@
+/* ================================
+   GENERAL STYLES
+   ================================ */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* ================================
+   TOOLBAR STYLES
+   ================================ */
+
+.toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #333;
+    color: #fff;
+    padding: 10px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toolbar button {
+    padding: 5px 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.toolbar button:hover {
+    background-color: #0056b3;
+}
+
+.toolbar input {
+    padding: 5px;
+    width: 200px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.toolbar select {
+    padding: 5px;
+    min-width: 100px;
+    max-width: 200px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.toolbar .loading {
+    color: #007bff;
+    display: none;
+    margin-left: 10px;
+}
+
+.toolbar .clear-filter {
+    cursor: pointer;
+    display: none;
+}
+
+/* ================================
+   LAYOUT STYLES
+   ================================ */
+
+.content {
+    display: flex;
+    flex: 1;
+    margin-top: 50px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.event-list {
+    flex: 1;
+    overflow: auto;
+    border: 1px solid #ccc;
+    padding: 0px;
+    background-color: #f8f9fa;
+    transition: width 0.3s ease;
+}
+
+.text-viewer {
+    flex: 0;
+    font-family: monospace;
+    background-color: #ffffff;
+    color: #000;
+    overflow: auto;
+    border: 1px solid #ccc;
+    padding: 0px;
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+.separator {
+    width: 20%;
+    height: 1px;
+    background-color: gray;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+/* ================================
+   EVENT TABLE STYLES
+   ================================ */
+
+.event-table {
+    border: none;
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: max-content;
+}
+
+.event-table th,
+.event-table td {
+    width: 40px;
+    height: 10px;
+    text-align: center;
+    vertical-align: middle;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-wrap: break-word;
+    border-right: 1px solid gray;
+}
+
+.event-table th {
+    border-bottom: 1px solid gray;
+}
+
+.timestamp {
+    cursor: pointer;
+}
+
+/* ================================
+   TEXT VIEWER STYLES
+   ================================ */
+
+.text-line {
+    white-space: pre;
+}
+
+.text-line:hover {
+    background-color: #f0f0f0;
+    cursor: pointer;
+}
+
+.highlight {
+    animation: highlight 2s ease-out;
+}
+
+@keyframes highlight {
+    0% { background-color: yellow; }
+    100% { background-color: transparent; }
+}
+
+.grayed-diagonal {
+    color: gray;
+    filter: grayscale(100%);
+    opacity: 0.5;
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1) 10px,
+        transparent 10px,
+        transparent 20px
+    );
+    background-size: 100%;
+    background-blend-mode: multiply;
+}
+
+/* ================================
+   CONTEXT MENU STYLES
+   ================================ */
+
+.context-menu {
+    position: absolute;
+    display: none;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.context-menu-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+}
+
+.context-menu-item:hover {
+    background-color: #f0f0f0;
+}
+
+/* ================================
+   TOOLTIP STYLES
+   ================================ */
+
+.tooltip {
+    position: absolute;
+    white-space: pre-wrap;
+    background-color: #333;
+    color: #fff;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 12px;
+    display: none;
+    z-index: 1000;
+    word-wrap: break-word;
+    max-width: 200px;
+}
+
+/* ================================
+   DRAFT CONTAINER STYLES
+   ================================ */
+
+.draft-container {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.3s ease;
+}
+
+.draft-container.open {
+    height: 50%;
+}
+
+.draft-textarea {
+    width: 100%;
+    height: 100%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    resize: none;
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Viewer</title>
+    <link rel="stylesheet" href="src/css/styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <label for="preset-selector" id="preset-label">Select Preset</label>
+        <select id="preset-selector"></select>
+        <button id="upload-btn">Upload File</button>
+        <input type="file" id="file-input" style="display: none;" accept=".log">
+        <div class="loading">Loading...</div>
+        <button id="toggle-draft-btn">Toggle Draft</button>
+        <button id="toggle-log-btn">Toggle Log</button>
+        <button id="focus-highlight-btn">Focus Highlight</button>
+        <input type="text" id="filter-text" class="filter-text" style="display: none;" placeholder="Filter log...">
+        <span class="clear-filter" id="clear-filter">X</span>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content">
+        <div class="event-list"></div>
+        <div class="text-viewer"></div>
+    </div>
+
+    <!-- Draft Container -->
+    <div class="draft-container" style="display: none;">
+        <textarea class="draft-textarea" placeholder="Write your draft here..."></textarea>
+    </div>
+
+    <!-- Context Menu -->
+    <div class="context-menu">
+        <div class="context-menu-item" id="copy-option">Copy</div>
+        <div class="context-menu-item" id="copy-draft-option">Copy to draft</div>
+        <div class="context-menu-item" id="filter-option">Filter</div>
+        <div class="context-menu-item" id="highlight-option">Highlight</div>
+        <div class="context-menu-item" id="highlight-similar-option">Highlight Similar</div>
+        <div class="context-menu-item" id="highlight-thread-option">Highlight Thread</div>
+        <div class="context-menu-item" id="clear-highlight-option">Clear all highlights</div>
+        <div class="context-menu-item" id="timeline-highlight-option">Highlight</div>
+    </div>
+
+    <!-- Tooltip -->
+    <div class="tooltip"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="src/js/config.js"></script>
+    <script src="src/js/utils.js"></script>
+    <script src="src/js/logAnalyzer.js"></script>
+    <script src="src/js/eventTimeline.js"></script>
+    <script src="src/js/textViewer.js"></script>
+    <script src="src/js/app.js"></script>
+</body>
+</html>
